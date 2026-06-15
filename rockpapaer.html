@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #ffefba 0%, #ffffff 40%, #d7e6f0 100%);
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        h2 {
+            color: #1f3a5f;
+            margin-bottom: 20px;
+        }
+        #result {
+            margin-top: 20px;
+            color: #1f3a5f;
+            min-height: 1.2em;
+        }
+        .btn {
+            background-color: #3a7bd5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 6px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform .12s ease, box-shadow .12s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 7px 18px rgba(0,0,0,0.18); }
+        .btn.rock { background: linear-gradient(180deg,#ff5f6d,#ffc371); }
+        .btn.paper { background: linear-gradient(180deg,#36d1dc,#5b86e5); }
+        .btn.scissors { background: linear-gradient(180deg,#f7b42c,#fc575e); }
+    </style>
+</head>
+<body>
+    
+
+
+    <h2>Rock paper scissors</h2>
+
+    <button class="btn rock" onclick="play('rock')">Rock</button>
+    <button class="btn paper" onclick="play('paper')">Paper</button>
+    <button class="btn scissors" onclick="play('scissors')">Scissors</button>
+
+    <h4 id="result"></h4>
+    <script>
+
+function play(user){
+    const choices = ["rock","paper","scissor"]
+    const comp = choices[Math.floor(Math.random()*3)]
+   
+    if(user === comp){
+        document.getElementById("result").innerHTML = "Draw"
+
+    }else if(
+        (user === "rock" && comp === "scissors") ||
+        (user === "paper" && comp === "rock") ||
+        (user === "scissors" && comp === "paper")
+    ){
+        document.getElementById("result").innerHTML = "You win!"
+    }else{
+        document.getElementById("result").innerHTML = "You lose!"
+    }
+}
+
+play()
+    </script>
+
+</body>
+</html>
